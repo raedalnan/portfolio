@@ -11,6 +11,7 @@ import CrystalStorm from './CrystalStorm';
 import PerfSampler from './PerfSampler';
 import { createStreetMixers } from './streetAnimation';
 import dragonShot from './dragon-shot.json';
+import { Analytics } from "@vercel/analytics/next"
 
 const { target: portal, overview } = dragonShot;
 
