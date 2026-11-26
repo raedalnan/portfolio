@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel
+*.blend[0-9]
+.next/
+.vscode/
+.mjs
+
