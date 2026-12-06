@@ -11,6 +11,9 @@ async function checkLayout(page, width) {
   await page.setViewportSize({ width, height: 850 });
   await page.goto('/');
   await page.getByRole('heading', { name: 'Selected Work' }).waitFor();
+  const heroContact = page.locator('.editorial-hero').getByRole('link', { name: 'Contact', exact: true });
+  assert.equal((await heroContact.textContent()).trim(), 'Contact');
+  assert.equal(await heroContact.locator('svg.arrow-icon[aria-hidden="true"]').count(), 1);
   for (const [title, subdomain] of [['Home Designer', 'home-designer'], ['Little City', 'little-city'], ['Level UAE', 'level-uae']]) {
     assert.equal(await page.getByRole('link', { name: new RegExp('View Project.*' + title) }).getAttribute('href'),
       'https://' + subdomain + '.raed-alnen.com/');

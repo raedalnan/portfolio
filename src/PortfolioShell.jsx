@@ -1,4 +1,5 @@
 import { contactLinks } from './portfolio-projects';
+import ArrowIcon from './ArrowIcon';
 
 export function PortfolioShell({ children }) {
   return <div className="editorial" id="top">
@@ -13,7 +14,7 @@ export function PortfolioShell({ children }) {
     </header>
     {children}
     <footer className="editorial-footer editorial-width">
-      <a href="/">Raed</a><span>Frontend Developer · UAE</span><a href="#top">Back to top ↑</a>
+      <a href="/">Raed</a><span>Frontend Developer · UAE</span><a href="#top">Back to top <ArrowIcon direction="up" /></a>
     </footer>
   </div>;
 }
@@ -25,7 +26,7 @@ export function PortfolioContact() {
     <h2>Let’s make something<br /> useful <em>and</em> memorable.</h2></div>
     <div className="editorial-contact-links">
       {contactLinks.map(([label, text, href]) =>
-        <a key={label} href={href}><span>{label}</span><strong>{text}</strong><span aria-hidden="true">↗</span></a>
+        <a key={label} href={href}><span>{label}</span><strong>{text}</strong><ArrowIcon direction="external" /></a>
       )}
     </div>
   </section>;

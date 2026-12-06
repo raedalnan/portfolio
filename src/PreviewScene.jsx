@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
+import ArrowIcon from './ArrowIcon';
 
 function City() {
   const { scene } = useGLTF('/previews/little-city.glb', false);
@@ -97,8 +98,8 @@ export default function PreviewScene({ slug, onReady, onFailure }) {
       </Suspense>
     </Canvas>
     <div className="scene-orbit" aria-label="Orbit controls">
-      <button type="button" aria-label="Orbit left" onClick={() => setAngle(value => value + 0.3)}>←</button>
-      <button type="button" aria-label="Orbit right" onClick={() => setAngle(value => value - 0.3)}>→</button>
+      <button type="button" aria-label="Orbit left" onClick={() => setAngle(value => value + 0.3)}><ArrowIcon direction="left" /></button>
+      <button type="button" aria-label="Orbit right" onClick={() => setAngle(value => value - 0.3)}><ArrowIcon /></button>
     </div>
   </div>;
 }

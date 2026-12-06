@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import ArrowIcon from './ArrowIcon';
 
 const slides = [
   ['home', 'Homepage', 'Level UAE homepage introducing the Dubai engineering consultancy'],
@@ -35,8 +36,8 @@ export default function LevelUaePreview() {
     {hydrated && <div className="level-preview-controls">
       <span role="status">{slides[active][1]} <span className="level-preview-count">{active + 1}/{slides.length}</span></span>
       <div>
-        <button type="button" onClick={() => move(-1)} aria-label="Previous Level UAE screenshot">←</button>
-        <button type="button" onClick={() => move(1)} aria-label="Next Level UAE screenshot">→</button>
+        <button type="button" onClick={() => move(-1)} aria-label="Previous Level UAE screenshot"><ArrowIcon direction="left" /></button>
+        <button type="button" onClick={() => move(1)} aria-label="Next Level UAE screenshot"><ArrowIcon /></button>
       </div>
     </div>}
   </section>;
