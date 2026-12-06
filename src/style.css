@@ -1,9 +1,0 @@
-:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#111c28;color:#eef8ff}
-*{box-sizing:border-box}body{margin:0}main{height:100dvh;position:relative}header{position:absolute;left:16px;max-width:calc(100% - 32px);background:#09131de8;border:1px solid #58788480;border-radius:12px;padding:10px 13px}
-header{top:16px}h1{font-size:17px;margin:0 0 8px}.buttons{display:flex;gap:7px;flex-wrap:wrap}
-button{font:inherit;padding:7px 10px;background:#1d2b39;color:#f3fbff;border:1px solid #587884;border-radius:7px;cursor:pointer}
-button[aria-pressed=true]{color:#09261e;background:#8bffd5}button:disabled{opacity:.55;cursor:wait}
-.message,.loading{padding:12px 16px;background:#09131d;border-radius:8px;white-space:nowrap}.message{position:absolute;top:42%;left:50%;transform:translateX(-50%)}
-.viewport{position:absolute;inset:0}
-.perf{position:absolute;right:16px;bottom:16px;border:1px solid #58788480;border-radius:12px;background:#09131de8;color:#eef8ff;padding:10px 13px;font-size:12px;min-width:153px;pointer-events:none}
-.perf dl,.perf p{margin:0}.perf dl>div{display:flex;justify-content:space-between;gap:14px;padding:2px 0}.perf dt{color:#c6d5e1}.perf dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}

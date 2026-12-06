@@ -1,4 +1,3 @@
-import './portfolio.css';
 import './editorial.css';
 
 export const metadata = {
