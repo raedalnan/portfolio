@@ -1,5 +1,6 @@
 import { PortfolioShell, PortfolioContact } from '../src/PortfolioShell';
 import { HeroMedia, ProjectMedia, PreviewProvider } from '../src/PortfolioMedia';
+import LevelUaePreview from '../src/LevelUaePreview';
 import { featuredProjects, levelUae } from '../src/portfolio-projects';
 
 export default function Portfolio() {
@@ -7,9 +8,9 @@ export default function Portfolio() {
     <PreviewProvider>
       <main className="editorial-width">
         <section className="editorial-hero" id="gateway">
-          <div>
+          <div className="editorial-hero-copy">
             <p className="eyebrow hero-status">UAE · Available for opportunities</p>
-            <h1>Raed</h1>
+            <h1>I'm Raed</h1>
             <h2>Frontend Developer <span>·</span> Interactive Web &amp; 3D</h2>
             <p>I build thoughtful, responsive web interfaces and add 3D where it makes the experience clearer, richer, or more memorable.</p>
             <div className="editorial-actions"><a className="editorial-primary" href="#work">View Projects <span>→</span></a><a className="editorial-link" href="#contact">Contact ↗</a></div>
@@ -34,6 +35,7 @@ export default function Portfolio() {
               </div>
             </article>)}
             <article className="editorial-web-project">
+              <LevelUaePreview />
               <div className="editorial-project-copy">
                 <div><p className="eyebrow">{levelUae.category}</p><h3>{levelUae.title}</h3><p>{levelUae.description}</p></div>
                 <a className="editorial-link" href={levelUae.demo}>View Project ↗<span className="sr-only">, {levelUae.title}</span></a>

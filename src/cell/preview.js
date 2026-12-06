@@ -29,7 +29,7 @@ export function mountCell(viewport, onReady, onFailure) {
   let elapsed = 0;
   const listeners = new AbortController();
   const { signal } = listeners;
-  const scale = 0.91;
+  const scale = 1.10;
 
   function release() {
     input.holdPtr = false;

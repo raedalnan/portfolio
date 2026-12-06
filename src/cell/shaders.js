@@ -43,13 +43,13 @@ export const CUBE_FS = HEAD + `
     vec3 N = normalize(vN), V = normalize(uCam - vW);
     vec3 L = normalize(vec3(-.42, .82, .52));
     float wrap = dot(N, L) * .5 + .5;
-    // glazed porcelain: lit side keeps the glaze colour, shadow side turns grey-blue, a thin cool edge, crisp small specular
+    // Warm studio shading preserves the burgundy glaze in the shadows.
     float lum = dot(vCol, vec3(.30, .59, .11));
-    vec3 shade = mix(vCol * vec3(.58, .64, .80), vec3(.80, .84, .91), smoothstep(.55, .92, lum) * .9);
+    vec3 shade = mix(vCol * vec3(.62, .57, .53), vec3(.77, .72, .66), smoothstep(.55, .92, lum) * .9);
     vec3 col = mix(shade, vCol, smoothstep(.0, .50, wrap));
-    col += vec3(.80, .86, .98) * pow(max(-N.y, 0.), 1.6) * (1. - lum) * .10;     // cool bounce from the white floor
+    col += vec3(.98, .86, .75) * pow(max(-N.y, 0.), 1.6) * (1. - lum) * .10;
     float fres = pow(1. - max(dot(N, V), 0.), 2.6);
-    col = mix(col, col * vec3(.80, .85, .94), fres * .45);                        // glaze edge
+    col = mix(col, col * vec3(.94, .84, .78), fres * .45);
     vec3 H = normalize(L + V);
     col += vec3(1.) * smoothstep(.985, .997, dot(N, H)) * .95;                    // crisp small specular
     col += vec3(1.) * pow(max(dot(N, H), 0.), 14.) * .06;                         // soft sheen
@@ -70,9 +70,9 @@ export const BG_FS = HEAD + `
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main(){
     vec2 q = vec2((vUv.x - .5) * uAspect, vUv.y);
-    // Dark studio ground for compositing into the portfolio hero.
+    // White ground disappears when multiplied over the page palette.
     float fall = smoothstep(.20, -.02, q.y) * (.055 + .015 * uBurst);
-    vec3 c = mix(vec3(0.), vec3(.05, .10, .19), fall * exp(-q.x * q.x * .12));
+    vec3 c = mix(vec3(1.), vec3(.93, .91, .88), fall * exp(-q.x * q.x * .12));
     o = vec4(c, 0.);
   }`;
 
@@ -95,10 +95,9 @@ export const PART_VS = HEAD + `
     gl_PointSize = max(px, 1.5);
     float tw = .65 + .35 * sin(uTime * (1. + aPar.w * 2.) + s * 3.);
     float alpha = min(1., px / 1.5) * tw * (.95 + .8 * uBurst) / (blur * blur);
-    // fine specks, cool grey through to cobalt; a few turn coral while a burst runs
-    vec3 c = mix(vec3(.60, .64, .72), vec3(.122, .310, .878), smoothstep(.15, .85, aMisc.y));
-    c = mix(c, vec3(.106, .122, .165), step(.93, aMisc.y) * uBurst);
-    c = mix(c, vec3(1., .420, .341), step(.97, fract(aPar.w * 7.3 + aMisc.y)) * uBurst);
+      vec3 c = mix(vec3(.65, .65, .61), vec3(.349, .035, .027), smoothstep(.15, .85, aMisc.y));
+      c = mix(c, vec3(.24, .20, .18), step(.93, aMisc.y) * uBurst);
+      c = mix(c, vec3(.91, .82, .71), step(.97, fract(aPar.w * 7.3 + aMisc.y)) * uBurst);
     vCol = vec4(c, clamp(alpha * .75, 0., .9));
     gl_Position = uProj * v;
   }`;

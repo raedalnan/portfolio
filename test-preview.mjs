@@ -129,6 +129,26 @@ try {
   }
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await mobile.waitForFunction(start => scrollY > start + 30, beforeScroll);
+  const gallery = mobile.getByRole('region', { name: 'Level UAE website preview' });
+  await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
+  await gallery.getByText('BIM Solutions', { exact: false }).waitFor();
+  await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
+  await gallery.getByText('Projects', { exact: false }).waitFor();
+  await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
+  await gallery.getByText('Homepage', { exact: false }).waitFor();
+  await gallery.getByRole('button', { name: 'Previous Level UAE screenshot' }).tap();
+  await gallery.getByText('Projects', { exact: false }).waitFor();
+  const galleryTrack = gallery.getByLabel('Website screenshots');
+  await galleryTrack.scrollIntoViewIfNeeded();
+  const galleryBounds = await galleryTrack.boundingBox();
+  const swipeX = Math.round(galleryBounds.x + galleryBounds.width * 0.16);
+  const swipeY = Math.round(galleryBounds.y + galleryBounds.height * 0.5);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: swipeX, y: swipeY }] });
+  for (const distance of [35, 80, 145, 205, 245]) {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: swipeX + distance, y: swipeY }] });
+  }
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await gallery.getByText('BIM Solutions', { exact: false }).waitFor();
   await mobile.close();
 
   const noWebGL = await browser.newPage({ baseURL });
