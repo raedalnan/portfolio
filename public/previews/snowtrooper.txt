@@ -1,0 +1,10 @@
+Snowtrooper by photon (that one larry)
+https://sketchfab.com/Professor_E12
+
+Original model
+https://sketchfab.com/3d-models/snowtrooper-72e3309b329b4dd49c0b3e212f38e372
+
+Licensed under Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Modified for Cell.core by sampling and rescaling the surface of the supplied GLB and rendering independent cubes at the resulting points.

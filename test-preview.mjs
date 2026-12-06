@@ -1,25 +1,150 @@
-import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
-const browser=await chromium.launch({channel:'msedge'});
-try {
-  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
-  const errors=[];
-  page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(process.env.PORTFOLIO_URL??'http://localhost:3117');
-  await page.getByRole('heading',{name:'Raed Alnen.'}).waitFor();
-  await page.locator('canvas').waitFor();
-  await page.getByRole('button',{name:'Perf',exact:true}).click();
-  await page.waitForFunction(()=>Number(document.querySelector('output')?.textContent.match(/(\d+) calls/)?.[1])>20);
-  for(const title of ['Projects','Skills','Gateway']){
-    const link=page.getByRole('navigation').getByRole('link',{name:title});
-    await link.focus();await page.keyboard.press('Enter');
-    await page.waitForFunction(t=>document.querySelector('nav [aria-current]')?.textContent===t,title);
+import { chromium } from '@playwright/test';
+
+const baseURL = process.env.PORTFOLIO_URL ?? 'http://127.0.0.1:3117';
+const browser = await chromium.launch({
+  channel: 'msedge',
+  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+});
+
+async function checkLayout(page, width) {
+  await page.setViewportSize({ width, height: 850 });
+  await page.goto('/');
+  await page.getByRole('heading', { name: 'Selected Work' }).waitFor();
+  for (const [title, subdomain] of [['Home Designer', 'home-designer'], ['Little City', 'little-city'], ['Level UAE', 'level-uae']]) {
+    assert.equal(await page.getByRole('link', { name: new RegExp('View Project.*' + title) }).getAttribute('href'),
+      'https://' + subdomain + '.raed-alnen.com/');
   }
-  await page.getByRole('button',{name:'Perf',exact:true}).click();
-  await page.screenshot({path:'street-web-preview.png'});
-  await page.setViewportSize({width:390,height:844});
-  await page.getByRole('link',{name:'Explore projects'}).click();
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
-  assert.deepEqual(errors,[]);
-  console.log('Verified scene, keyboard chapter navigation, reduced motion and mobile layout.');
-}finally{await browser.close()}
+  assert.equal(await page.getByRole('link', { name: /WhatsApp/ }).getAttribute('href'), 'https://wa.me/971562775661');
+  assert(await page.getByRole('link', { name: 'Raed Alnen, return home' }).locator('img')
+    .evaluate(image => image.complete && image.naturalWidth > 0));
+  assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+  assert.equal(await page.locator('.editorial-hero').evaluate(element =>
+    getComputedStyle(element).gridTemplateColumns.split(' ').length), width <= 800 ? 1 : 2);
+  for (const still of await page.locator('main img').all()) {
+    assert(await still.evaluate(image => image.complete && image.naturalWidth > 0));
+  }
+  await page.getByRole('link', { name: /Project details.*Home Designer/ }).click();
+  await page.getByRole('heading', { name: 'Home Designer', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'What I Built' }).waitFor();
+  assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+  const ratio = await page.locator('.editorial-project-media').evaluate(element =>
+    element.clientWidth / element.clientHeight);
+  assert(Math.abs(ratio - (width <= 800 ? 1.15 : 2.05)) < 0.025);
+}
+
+try {
+  const noScript = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  for (const width of [1280, 390]) await checkLayout(noScript, width);
+  await noScript.getByRole('navigation').getByRole('link', { name: 'Contact' }).click();
+  await noScript.getByRole('link', { name: /alnanraed@gmail.com/ }).waitFor();
+  assert.equal(await noScript.locator('canvas').count(), 0);
+  await noScript.close();
+
+  const page = await browser.newPage({ baseURL, viewport: { width: 1280, height: 850 } });
+  const errors = [];
+  const modelRequests = [];
+  await page.addInitScript(() => {
+    const draw = WebGL2RenderingContext.prototype.drawArraysInstanced;
+    WebGL2RenderingContext.prototype.drawArraysInstanced = function (...args) {
+      if (this.canvas.closest('.editorial-hero-viewport')) {
+        const canvas = this.canvas;
+        canvas.dataset.drawCount = Number(canvas.dataset.drawCount ?? 0) + 1;
+      }
+      return draw.apply(this, args);
+    };
+  });
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (request.url().endsWith('.glb')) modelRequests.push(request.url()); });
+  await page.goto('/');
+  const hero = page.locator('.editorial-hero-viewport[data-live="true"] canvas');
+  await hero.waitFor();
+  const initial = await hero.screenshot();
+  await page.getByRole('button', { name: /Change formation.*1/ }).click();
+  await page.getByRole('button', { name: /Change formation.*2/ }).waitFor();
+  assert(!(await hero.screenshot()).equals(initial));
+  assert.deepEqual(modelRequests, []);
+
+  async function preview(title) {
+    await page.getByRole('button', { name: 'Try 3D preview of ' + title }).click();
+    const canvas = page.locator('.scene-canvas[data-ready="true"] canvas');
+    await canvas.waitFor();
+    const before = await canvas.screenshot();
+    await page.getByRole('button', { name: 'Orbit right' }).click();
+    assert(!(await canvas.screenshot()).equals(before));
+    assert.equal(await canvas.count(), 1);
+  }
+
+  async function checkHeroPaused(inView) {
+    await page.waitForFunction(visible => {
+      const canvas = document.querySelector('.editorial-hero-viewport canvas');
+      const { bottom, top } = canvas.getBoundingClientRect();
+      return (bottom > 0 && top < innerHeight) === visible;
+    }, inView);
+    await page.waitForFunction(async () => {
+      const canvas = document.querySelector('.editorial-hero-viewport canvas');
+      const count = canvas.dataset.drawCount;
+      for (let index = 0; index < 5; index++) await new Promise(requestAnimationFrame);
+      return count === canvas.dataset.drawCount;
+    });
+  }
+
+  await page.locator('#work').scrollIntoViewIfNeeded();
+  await checkHeroPaused(false);
+  await preview('Home Designer');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await checkHeroPaused(true);
+  await preview('Little City');
+  assert(modelRequests.some(url => url.endsWith('/little-city.glb')));
+  assert(modelRequests.some(url => url.endsWith('/atelier-standard-sofa.glb')));
+  await page.getByRole('button', { name: 'Close 3D preview of Little City' }).click();
+  assert.equal(await page.locator('.scene-canvas').count(), 0);
+  await page.getByRole('link', { name: /Project details.*Home Designer/ }).click();
+  await preview('Home Designer');
+  assert.deepEqual(errors, []);
+  await page.close();
+
+  const reduced = await browser.newPage({ baseURL, reducedMotion: 'reduce' });
+  await reduced.goto('/');
+  await reduced.getByRole('button', { name: /Try 3D preview of Home Designer/ }).waitFor();
+  assert.equal(await reduced.locator('.editorial-hero-viewport canvas').count(), 0);
+  await reduced.close();
+
+  const mobile = await browser.newPage({
+    baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce',
+  });
+  await mobile.goto('/');
+  await mobile.getByRole('button', { name: 'Try 3D preview of Home Designer' }).tap();
+  const roomCanvas = mobile.locator('.scene-canvas[data-ready="true"] canvas');
+  await roomCanvas.waitFor();
+  await roomCanvas.scrollIntoViewIfNeeded();
+  const bounds = await roomCanvas.boundingBox();
+  const beforeScroll = await mobile.evaluate(() => scrollY);
+  const touch = await mobile.context().newCDPSession(mobile);
+  const x = Math.round(bounds.x + bounds.width / 2);
+  const y = Math.round(bounds.y + bounds.height * 0.65);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+  for (const distance of [25, 55, 90, 130]) {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - distance }] });
+  }
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await mobile.waitForFunction(start => scrollY > start + 30, beforeScroll);
+  await mobile.close();
+
+  const noWebGL = await browser.newPage({ baseURL });
+  await noWebGL.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...options) {
+      return /^webgl|experimental-webgl/.test(type) ? null : getContext.call(this, type, ...options);
+    };
+  });
+  await noWebGL.goto('/');
+  await noWebGL.getByRole('button', { name: 'Try 3D preview of Home Designer' }).click();
+  await noWebGL.getByRole('status').filter({ hasText: '3D preview unavailable' }).waitFor();
+  await noWebGL.getByRole('link', { name: /Project details.*Home Designer/ }).click();
+  await noWebGL.getByRole('link', { name: /Source Code/ }).waitFor();
+  assert(await noWebGL.getByAltText('Home Designer scene').evaluate(image => image.complete && image.naturalWidth > 0));
+  console.log('Verified responsive HTML, links, lazy WebGL, formation and orbit controls, offscreen pause, touch scrolling, reduced motion, and WebGL fallback.');
+} finally {
+  await browser.close();
+}
