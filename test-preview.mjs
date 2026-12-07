@@ -15,7 +15,7 @@ async function checkLayout(page, width) {
   assert.equal((await heroContact.textContent()).trim(), 'Contact');
   assert.equal(await heroContact.locator('svg.arrow-icon[aria-hidden="true"]').count(), 1);
   for (const [title, subdomain] of [['Home Designer', 'home-designer'], ['Little City', 'little-city'], ['Level UAE', 'level-uae']]) {
-    assert.equal(await page.getByRole('link', { name: new RegExp('View Project.*' + title) }).getAttribute('href'),
+    assert.equal(await page.getByRole('link', { name: new RegExp((title === 'Level UAE' ? 'View Prototype' : 'View Project') + '.*' + title) }).getAttribute('href'),
       'https://' + subdomain + '.raed-alnen.com/');
   }
   assert.equal(await page.getByRole('link', { name: /WhatsApp/ }).getAttribute('href'), 'https://wa.me/971562775661');

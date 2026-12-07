@@ -39,7 +39,7 @@ export default function Portfolio() {
               <LevelUaePreview />
               <div className="editorial-project-copy">
                 <div><p className="eyebrow">{levelUae.category}</p><h3>{levelUae.title}</h3><p>{levelUae.description}</p></div>
-                <a className="editorial-link" href={levelUae.demo}>View Project <ArrowIcon direction="external" /><span className="sr-only">, {levelUae.title}</span></a>
+                <a className="editorial-link" href={levelUae.demo}>View Prototype <ArrowIcon direction="external" /><span className="sr-only">, {levelUae.title}</span></a>
               </div>
             </article>
           </div>

@@ -45,7 +45,7 @@ export const featuredProjects = [
 
 export const levelUae = {
   title: 'Level UAE',
-  category: 'Frontend project',
-  description: 'A frontend website for an architecture company in Dubai.',
+  category: 'Client prototype',
+  description: 'Frontend prototype built for a Dubai engineering consultancy.',
   demo: 'https://level-uae.raed-alnen.com/',
 };
