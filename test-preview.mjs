@@ -27,9 +27,17 @@ async function checkLayout(page, width) {
   for (const still of await page.locator('main img').all()) {
     assert(await still.evaluate(image => image.complete && image.naturalWidth > 0));
   }
+  for (const [name, alt] of [
+    ['home-designer', '3D illustration of a furnished living room'],
+    ['little-city', '3D illustration of a small city with a scooter rider'],
+    ['level-uae', '3D illustration of a modern villa with a pool'],
+  ]) {
+    assert.equal(await page.getByAltText(alt, { exact: true }).getAttribute('src'), '/previews/thumb-' + name + '.webp');
+  }
   await page.getByRole('link', { name: /Project details.*Home Designer/ }).click();
   await page.getByRole('heading', { name: 'Home Designer', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'What I Built' }).waitFor();
+  assert.equal(await page.getByAltText('Home Designer scene').getAttribute('src'), '/previews/home-design.webp');
   assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
   const ratio = await page.locator('.editorial-project-media').evaluate(element =>
     element.clientWidth / element.clientHeight);
@@ -133,12 +141,11 @@ try {
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await mobile.waitForFunction(start => scrollY > start + 30, beforeScroll);
   const gallery = mobile.getByRole('region', { name: 'Level UAE website preview' });
-  await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
-  await gallery.getByText('BIM Solutions', { exact: false }).waitFor();
-  await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
-  await gallery.getByText('Projects', { exact: false }).waitFor();
-  await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
-  await gallery.getByText('Homepage', { exact: false }).waitFor();
+  await gallery.getByText('Cover 1/4', { exact: true }).waitFor();
+  for (const label of ['Homepage 2/4', 'BIM Solutions 3/4', 'Projects 4/4', 'Cover 1/4']) {
+    await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
+    await gallery.getByText(label, { exact: true }).waitFor();
+  }
   await gallery.getByRole('button', { name: 'Previous Level UAE screenshot' }).tap();
   await gallery.getByText('Projects', { exact: false }).waitFor();
   const galleryTrack = gallery.getByLabel('Website screenshots');

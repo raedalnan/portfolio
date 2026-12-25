@@ -2,7 +2,7 @@ import { PortfolioShell, PortfolioContact } from '../src/PortfolioShell';
 import { HeroMedia, ProjectMedia, PreviewProvider } from '../src/PortfolioMedia';
 import LevelUaePreview from '../src/LevelUaePreview';
 import ArrowIcon from '../src/ArrowIcon';
-import { featuredProjects, levelUae } from '../src/portfolio-projects';
+import { featuredProjects, levelUae, projectThumbnails } from '../src/portfolio-projects';
 
 export default function Portfolio() {
   return <PortfolioShell>
@@ -25,7 +25,7 @@ export default function Portfolio() {
           </div>
           <div className="editorial-projects">
             {featuredProjects.map((project, index) => <article key={project.slug} className={index === 0 ? 'editorial-featured' : undefined}>
-              <ProjectMedia slug={project.slug} title={project.title} />
+              <ProjectMedia slug={project.slug} title={project.title} thumbnail={projectThumbnails[project.slug]} />
               <div className="editorial-project-copy">
                 <div><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p></div>
                 <div className="editorial-project-footer">

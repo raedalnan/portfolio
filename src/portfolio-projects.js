@@ -5,6 +5,29 @@ export const contactLinks = [
   ['LinkedIn', 'Raed Alnen', 'https://www.linkedin.com/in/raed-alnen-084122447'],
 ];
 
+export const projectThumbnails = {
+  'qr-paper': {
+    src: '/previews/thumb-qr-paper.webp', width: 1920, height: 960,
+    alt: '3D illustration of a QR code built from small blocks beside a phone',
+  },
+  'passport-photo': {
+    src: '/previews/thumb-passport-photo.webp', width: 1296, height: 960,
+    alt: '3D illustration of a portrait inside passport photo guides',
+  },
+  'home-design': {
+    src: '/previews/thumb-home-designer.webp', width: 1296, height: 960,
+    alt: '3D illustration of a furnished living room',
+  },
+  'little-city': {
+    src: '/previews/thumb-little-city.webp', width: 1296, height: 960,
+    alt: '3D illustration of a small city with a scooter rider',
+  },
+  'level-uae': {
+    src: '/previews/thumb-level-uae.webp', width: 1296, height: 960,
+    alt: '3D illustration of a modern villa with a pool',
+  },
+};
+
 export const featuredProjects = [
   {
     slug: 'home-design',
