@@ -2,7 +2,7 @@ import { PortfolioShell, PortfolioContact } from '../src/PortfolioShell';
 import { HeroMedia, ProjectMedia, PreviewProvider } from '../src/PortfolioMedia';
 import LevelUaePreview from '../src/LevelUaePreview';
 import ArrowIcon from '../src/ArrowIcon';
-import { projectCards, levelUae, projectThumbnails } from '../src/portfolio-projects';
+import { projects, levelUae } from '../src/portfolio-projects';
 
 const skills = [
   ['Frontend', 'React, Next.js, TypeScript, Tailwind CSS, Astro, Vite'],
@@ -33,19 +33,20 @@ export default function Portfolio() {
             <p>Live web products, interactive 3D experiences and a client prototype.</p>
           </div>
           <div className="editorial-projects">
-            {projectCards.map((project, index) => <article key={project.slug} className={index === 0 ? 'editorial-featured' : undefined}>
-              {project.interactive
-                ? <ProjectMedia slug={project.slug} title={project.title} thumbnail={projectThumbnails[project.slug]} />
-                : <div className="editorial-project-media"><img {...projectThumbnails[project.slug]} /></div>}
+            {projects.map((project, index) => <article key={project.slug} className={index === 0 ? 'editorial-featured' : undefined}>
+              <ProjectMedia slug={project.slug} title={project.title} thumbnail={project.thumbnail} interactive={project.interactive} />
               <div className="editorial-project-copy">
                 <div><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p></div>
                 <div className="editorial-project-footer">
                   <ul className="editorial-tags" aria-label="Technologies">{project.tools.map(item => <li key={item}>{item}</li>)}</ul>
                   <a className="editorial-link" href={project.demo}>View Project <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a>
                 </div>
-                {project.interactive
-                  ? <div><a className="editorial-link" href={'/projects/' + project.slug}>Project details<span className="sr-only">, {project.title}</span></a></div>
-                  : project.source && <div><a className="editorial-link" href={project.source}>Source code <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a></div>}
+                <div className="project-links">
+                  <a className={project.interactive ? 'editorial-link' : 'project-details-link'} href={'/projects/' + project.slug}>
+                    Project details<span className="sr-only">, {project.title}</span>{!project.interactive && <ArrowIcon />}
+                  </a>
+                  {!project.interactive && project.source && <a className="editorial-link" href={project.source}>Source code <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a>}
+                </div>
               </div>
             </article>)}
             <article className="editorial-web-project">

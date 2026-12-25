@@ -19,7 +19,7 @@ async function checkLayout(page, width) {
   assert.equal(await page.locator('.editorial-featured h3').textContent(), 'QR Paper');
   assert.equal(await page.getByRole('link', { name: /Source code.*QR Paper/ }).getAttribute('href'),
     'https://github.com/RaedAlan/qr.raedgenerator');
-  assert.equal(await page.locator('article').filter({ hasText: 'Passport & Visa' }).getByRole('link').count(), 1);
+  assert.equal(await page.locator('article').filter({ hasText: 'Passport & Visa' }).getByRole('link').count(), 2);
   for (const [title, subdomain] of [['QR Paper', 'smart-qr'], ['Passport & Visa Photo Maker', 'passport-photo'],
     ['Home Designer', 'home-designer'], ['Little City', 'little-city'], ['Level UAE', 'level-uae']]) {
     assert.equal(await page.getByRole('link', { name: new RegExp('View Project.*' + title) }).evaluate(link => link.href),
@@ -49,17 +49,30 @@ async function checkLayout(page, width) {
   ]) {
     assert.equal(await page.getByAltText(alt, { exact: true }).getAttribute('src'), '/previews/thumb-' + name + '.webp');
   }
-  await page.getByRole('link', { name: /Project details.*Home Designer/ }).click();
-  await page.getByRole('heading', { name: 'Home Designer', exact: true }).waitFor();
-  await page.getByRole('heading', { name: 'What I Built' }).waitFor();
-  assert.equal(await page.getByAltText('Home Designer scene').getAttribute('src'), '/previews/home-design.webp');
-  assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
-  const ratio = await page.locator('.editorial-project-media').evaluate(element =>
-    element.clientWidth / element.clientHeight);
-  assert(Math.abs(ratio - (width <= 800 ? 1.15 : 2.05)) < 0.025);
-  await page.goto('/projects/little-city');
-  assert.equal(await page.getByAltText('Little City scene').getAttribute('src'), '/previews/little-city.webp');
-  assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+  const details = [
+    ['qr-paper', 'QR Paper', 'qr-paper'],
+    ['passport-photo', 'Passport & Visa Photo Maker', 'passport-photo'],
+    ['home-design', 'Home Designer', 'home-designer'],
+    ['little-city', 'Little City', 'little-city'],
+  ];
+  for (const [slug, title] of details) {
+    assert.equal(await page.getByRole('link', { name: new RegExp('Project details.*' + title) }).getAttribute('href'), '/projects/' + slug);
+  }
+  await page.getByRole('link', { name: /Project details.*QR Paper/ }).click();
+  for (const [index, [slug, title, image]] of details.entries()) {
+    await page.getByRole('heading', { name: title, level: 1 }).waitFor();
+    assert.equal(new URL(page.url()).pathname, '/projects/' + slug);
+    assert.equal(await page.locator('.detail-section').count(), 3);
+    assert.equal(await page.locator('.detail-section li').count(), 3);
+    assert.equal(await page.getByRole('link', { name: 'Source Code' }).count(), slug === 'passport-photo' ? 0 : 1);
+    const media = page.locator('.editorial-project-media');
+    assert.equal(await media.locator('img').getAttribute('src'), '/previews/thumb-' + image + '.webp');
+    assert(await media.locator('img').evaluate(img => img.complete && img.naturalWidth > 0));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+    const ratio = await media.evaluate(element => element.clientWidth / element.clientHeight);
+    assert(Math.abs(ratio - (width <= 800 ? 1.15 : 2.05)) < 0.025);
+    if (index < details.length - 1) await page.locator('.detail-next').click();
+  }
 }
 
 try {
@@ -191,7 +204,7 @@ try {
   await noWebGL.getByRole('status').filter({ hasText: '3D preview unavailable' }).waitFor();
   await noWebGL.getByRole('link', { name: /Project details.*Home Designer/ }).click();
   await noWebGL.getByRole('link', { name: /Source Code/ }).waitFor();
-  assert(await noWebGL.getByAltText('Home Designer scene').evaluate(image => image.complete && image.naturalWidth > 0));
+  assert(await noWebGL.getByAltText('3D illustration of a furnished living room').evaluate(image => image.complete && image.naturalWidth > 0));
   console.log('Verified responsive HTML, links, lazy WebGL, formation and orbit controls, offscreen pause, touch scrolling, reduced motion, and WebGL fallback.');
 } finally {
   await browser.close();

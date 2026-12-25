@@ -103,7 +103,12 @@ class PreviewBoundary extends Component {
   }
 }
 
-export function ProjectMedia({ slug, title, thumbnail = null }) {
+export function ProjectMedia({ slug, title, thumbnail, interactive }) {
+  if (!interactive) return <div className="editorial-project-media"><img {...thumbnail} /></div>;
+  return <InteractiveMedia slug={slug} title={title} thumbnail={thumbnail} />;
+}
+
+function InteractiveMedia({ slug, title, thumbnail }) {
   const { active, setActive } = useContext(ActivePreview);
   const [hydrated, setHydrated] = useState(false);
   const [ready, setReady] = useState(false);
@@ -126,8 +131,7 @@ export function ProjectMedia({ slug, title, thumbnail = null }) {
   const markReady = useCallback(() => setReady(true), []);
 
   return <div className="editorial-project-media">
-    {thumbnail ? <img {...thumbnail} /> :
-      <img src={'/previews/' + slug + '.webp'} width="960" height="540" alt={title + ' scene'} />}
+    <img {...thumbnail} />
     {running && <div className="scene-canvas" data-ready={ready}>
       <PreviewBoundary onFailure={failure}>
         <PreviewScene slug={slug} onReady={markReady} onFailure={failure} />

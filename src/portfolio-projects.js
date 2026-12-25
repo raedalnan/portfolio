@@ -5,29 +5,65 @@ export const contactLinks = [
   ['LinkedIn', 'Raed Alnen', 'https://www.linkedin.com/in/raed-alnen-084122447'],
 ];
 
-export const projectThumbnails = {
-  'qr-paper': {
-    src: '/previews/thumb-qr-paper.webp', width: 1920, height: 960,
-    alt: '3D illustration of a QR code built from small blocks beside a phone',
+export const projects = [
+  {
+    slug: 'qr-paper',
+    interactive: false,
+    thumbnail: {
+      src: '/previews/thumb-qr-paper.webp', width: 1920, height: 960,
+      alt: '3D illustration of a QR code built from small blocks beside a phone',
+    },
+    title: 'QR Paper',
+    role: 'Full-stack development',
+    category: 'Full-stack web app',
+    description: 'Free QR codes made in the browser, plus dynamic codes that can point to a new address after they are printed.',
+    tools: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
+    overviewTitle: 'One printed code can serve a changing menu.',
+    overview: 'Imagine a café with a QR code on every table. When the menu moves to a new address, the owner can update the destination in QR Paper and keep every printed code in place.',
+    contributions: [
+      'Built a static QR generator that encodes a link directly in the browser.',
+      'Created a dashboard for managing dynamic codes and testing their destinations.',
+      'Built the Node.js redirect service and stored each short link and its destination in PostgreSQL.',
+    ],
+    challengeTitle: 'Changing where a printed code leads.',
+    challenge: 'A static QR code contains the destination itself. Once the code is on paper, changing that address means printing a new one.',
+    approach: 'For a dynamic code, I encode a permanent short link. Each scan sends a request to the redirect service, which looks up the current destination and forwards the visitor there. Editing the destination leaves the printed link intact.',
+    demo: 'https://smart-qr.raed-alnen.com',
+    source: 'https://github.com/RaedAlan/qr.raedgenerator',
   },
-  'passport-photo': {
-    src: '/previews/thumb-passport-photo.webp', width: 1296, height: 960,
-    alt: '3D illustration of a portrait inside passport photo guides',
+  {
+    slug: 'passport-photo',
+    interactive: false,
+    thumbnail: {
+      src: '/previews/thumb-passport-photo.webp', width: 1296, height: 960,
+      alt: '3D illustration of a portrait inside passport photo guides',
+    },
+    title: 'Passport & Visa Photo Maker',
+    role: 'Frontend development',
+    category: 'In-browser photo tool',
+    description: 'Crops a photo to official passport and visa sizes and checks it, without uploading it anywhere.',
+    tools: ['Astro', 'React', 'TypeScript', 'MediaPipe'],
+    overviewTitle: 'Frame a portrait for a specific document.',
+    overview: 'Choose a document format and open a photo. Guides show how the face fits the frame, and a checklist flags issues to review before downloading a digital photo or a sheet for printing.',
+    contributions: [
+      'Used MediaPipe to locate facial features and suggest a crop on the device.',
+      'Added an adjustable crop, framing guides, and checks for sharpness, lighting, and background.',
+      'Built digital downloads and print sheets sized for the selected document.',
+    ],
+    challengeTitle: 'Matching the crop to different photo requirements.',
+    challenge: 'Two photos can have the same outer dimensions but place the eyes and chin at different heights. Resizing the image alone can leave the face too large or too low in the frame.',
+    approach: 'I use facial landmarks to position the first crop, then show the document’s guides over the portrait. The user can adjust the framing and review the checks while the photo stays on their device.',
+    demo: 'https://passport-photo.raed-alnen.com',
   },
-  'home-design': {
-    src: '/previews/thumb-home-designer.webp', width: 1296, height: 960,
-    alt: '3D illustration of a furnished living room',
-  },
-  'little-city': {
-    src: '/previews/thumb-little-city.webp', width: 1296, height: 960,
-    alt: '3D illustration of a small city with a scooter rider',
-  },
-};
-
-export const featuredProjects = [
   {
     slug: 'home-design',
+    interactive: true,
+    thumbnail: {
+      src: '/previews/thumb-home-designer.webp', width: 1296, height: 960,
+      alt: '3D illustration of a furnished living room',
+    },
     title: 'Home Designer',
+    role: 'Frontend development',
     category: 'Browser-based 3D tool',
     description: 'A focused room-planning experience for arranging furniture and exploring a space directly in the browser.',
     detailDescription: 'A browser-based room planner for arranging furniture and exploring spatial ideas in an immediate, visual way.',
@@ -47,7 +83,13 @@ export const featuredProjects = [
   },
   {
     slug: 'little-city',
+    interactive: true,
+    thumbnail: {
+      src: '/previews/thumb-little-city.webp', width: 1296, height: 960,
+      alt: '3D illustration of a small city with a scooter rider',
+    },
     title: 'Little City',
+    role: 'Frontend development',
     category: 'Interactive experiment',
     description: 'A playful standalone city experience built around movement, discovery, and small environmental details.',
     tools: ['React', 'Three.js', 'Rapier'],
@@ -60,29 +102,6 @@ export const featuredProjects = [
     demo: 'https://little-city.raed-alnen.com/',
     source: 'https://github.com/raedalnan/littleCity',
   },
-];
-
-export const projectCards = [
-  {
-    slug: 'qr-paper',
-    interactive: false,
-    title: 'QR Paper',
-    category: 'Full-stack web app',
-    description: 'Free QR codes made in the browser, plus dynamic codes that can point to a new address after they are printed.',
-    tools: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
-    demo: 'https://smart-qr.raed-alnen.com',
-    source: 'https://github.com/RaedAlan/qr.raedgenerator',
-  },
-  {
-    slug: 'passport-photo',
-    interactive: false,
-    title: 'Passport & Visa Photo Maker',
-    category: 'In-browser photo tool',
-    description: 'Crops a photo to official passport and visa sizes and checks it, without uploading it anywhere.',
-    tools: ['Astro', 'React', 'TypeScript', 'MediaPipe'],
-    demo: 'https://passport-photo.raed-alnen.com',
-  },
-  ...featuredProjects.map(project => ({ ...project, interactive: true })),
 ];
 
 export const levelUae = {
