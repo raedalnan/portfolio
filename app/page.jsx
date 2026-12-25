@@ -42,8 +42,8 @@ export default function Portfolio() {
                   <a className="editorial-link" href={project.demo}>View Project <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a>
                 </div>
                 <div className="project-links">
-                  <a className={project.interactive ? 'editorial-link' : 'project-details-link'} href={'/projects/' + project.slug}>
-                    Project details<span className="sr-only">, {project.title}</span>{!project.interactive && <ArrowIcon />}
+                  <a className="editorial-link" href={'/projects/' + project.slug}>
+                    Project details<span className="sr-only">, {project.title}</span>
                   </a>
                   {!project.interactive && project.source && <a className="editorial-link" href={project.source}>Source code <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a>}
                 </div>
