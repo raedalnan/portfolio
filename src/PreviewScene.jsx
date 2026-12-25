@@ -10,7 +10,7 @@ function City() {
   return <primitive object={scene} />;
 }
 
-function Furniture({ model, position, scale }) {
+function Furniture({ model, position, scale = undefined }) {
   const { scene } = useGLTF('/previews/atelier-' + model + '.glb', '/previews/draco/');
   return <primitive object={scene} position={position} scale={scale} />;
 }

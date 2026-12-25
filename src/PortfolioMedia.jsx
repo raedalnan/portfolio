@@ -27,7 +27,8 @@ export function HeroMedia() {
     const node = viewport.current;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = navigator.connection;
+    /** @typedef {EventTarget & { saveData?: boolean, effectiveType?: string }} NetworkConnection */
+    const { connection } = /** @type {Navigator & { connection?: NetworkConnection }} */ (navigator);
     const update = () => setAllowed(!preference.matches && !connection?.saveData &&
       !['slow-2g', '2g', '3g'].includes(connection?.effectiveType));
     update();
@@ -102,7 +103,12 @@ class PreviewBoundary extends Component {
   }
 }
 
-export function ProjectMedia({ slug, title }) {
+export function ProjectMedia({ slug, title, thumbnail, interactive }) {
+  if (!interactive) return <div className="editorial-project-media"><img {...thumbnail} /></div>;
+  return <InteractiveMedia slug={slug} title={title} thumbnail={thumbnail} />;
+}
+
+function InteractiveMedia({ slug, title, thumbnail }) {
   const { active, setActive } = useContext(ActivePreview);
   const [hydrated, setHydrated] = useState(false);
   const [ready, setReady] = useState(false);
@@ -125,7 +131,7 @@ export function ProjectMedia({ slug, title }) {
   const markReady = useCallback(() => setReady(true), []);
 
   return <div className="editorial-project-media">
-    <img src={'/previews/' + slug + '.webp'} width="960" height="540" alt={title + ' scene'} />
+    <img {...thumbnail} />
     {running && <div className="scene-canvas" data-ready={ready}>
       <PreviewBoundary onFailure={failure}>
         <PreviewScene slug={slug} onReady={markReady} onFailure={failure} />

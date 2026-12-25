@@ -95,9 +95,9 @@ export const PART_VS = HEAD + `
     gl_PointSize = max(px, 1.5);
     float tw = .65 + .35 * sin(uTime * (1. + aPar.w * 2.) + s * 3.);
     float alpha = min(1., px / 1.5) * tw * (.95 + .8 * uBurst) / (blur * blur);
-      vec3 c = mix(vec3(.65, .65, .61), vec3(.349, .035, .027), smoothstep(.15, .85, aMisc.y));
-      c = mix(c, vec3(.24, .20, .18), step(.93, aMisc.y) * uBurst);
-      c = mix(c, vec3(.91, .82, .71), step(.97, fract(aPar.w * 7.3 + aMisc.y)) * uBurst);
+      vec3 c = mix(vec3(169., 166., 154.) / 255., vec3(122., 21., 18.) / 255., smoothstep(.15, .85, aMisc.y));
+      c = mix(c, vec3(43., 39., 36.) / 255., step(.93, aMisc.y) * uBurst);
+      c = mix(c, vec3(223., 194., 154.) / 255., step(.97, fract(aPar.w * 7.3 + aMisc.y)) * uBurst);
     vCol = vec4(c, clamp(alpha * .75, 0., .9));
     gl_Position = uProj * v;
   }`;
