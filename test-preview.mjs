@@ -14,10 +14,24 @@ async function checkLayout(page, width) {
   const heroContact = page.locator('.editorial-hero').getByRole('link', { name: 'Contact', exact: true });
   assert.equal((await heroContact.textContent()).trim(), 'Contact');
   assert.equal(await heroContact.locator('svg.arrow-icon[aria-hidden="true"]').count(), 1);
-  for (const [title, subdomain] of [['Home Designer', 'home-designer'], ['Little City', 'little-city'], ['Level UAE', 'level-uae']]) {
-    assert.equal(await page.getByRole('link', { name: new RegExp('View Project.*' + title) }).getAttribute('href'),
+  assert.deepEqual(await page.locator('.editorial-projects h3').allTextContents(),
+    ['QR Paper', 'Passport & Visa Photo Maker', 'Home Designer', 'Little City', 'Level UAE']);
+  assert.equal(await page.locator('.editorial-featured h3').textContent(), 'QR Paper');
+  assert.equal(await page.getByRole('link', { name: /Source code.*QR Paper/ }).getAttribute('href'),
+    'https://github.com/RaedAlan/qr.raedgenerator');
+  assert.equal(await page.locator('article').filter({ hasText: 'Passport & Visa' }).getByRole('link').count(), 1);
+  for (const [title, subdomain] of [['QR Paper', 'smart-qr'], ['Passport & Visa Photo Maker', 'passport-photo'],
+    ['Home Designer', 'home-designer'], ['Little City', 'little-city'], ['Level UAE', 'level-uae']]) {
+    assert.equal(await page.getByRole('link', { name: new RegExp('View Project.*' + title) }).evaluate(link => link.href),
       'https://' + subdomain + '.raed-alnen.com/');
   }
+  assert.deepEqual(await page.locator('nav a').allTextContents(), ['Work', 'About', 'Contact']);
+  assert.deepEqual(await page.locator('main > .editorial-section').evaluateAll(sections =>
+    sections.map(s => [s.id, s.querySelector('.eyebrow').textContent])),
+    [['work', '01'], ['skills', '02'], ['about', '03'], ['contact', '04']]);
+  assert.equal(await page.locator('#skills dl dt').count(), 6);
+  assert(await page.locator('#skills dl > div').evaluateAll((rows, columns) =>
+    rows.every(row => getComputedStyle(row).gridTemplateColumns.split(' ').length === columns), width <= 600 ? 1 : 2));
   assert.equal(await page.getByRole('link', { name: /WhatsApp/ }).getAttribute('href'), 'https://wa.me/971562775661');
   assert(await page.getByRole('link', { name: 'Raed Alnen, return home' }).locator('img')
     .evaluate(image => image.complete && image.naturalWidth > 0));
@@ -28,9 +42,10 @@ async function checkLayout(page, width) {
     assert(await still.evaluate(image => image.complete && image.naturalWidth > 0));
   }
   for (const [name, alt] of [
+    ['qr-paper', '3D illustration of a QR code built from small blocks beside a phone'],
+    ['passport-photo', '3D illustration of a portrait inside passport photo guides'],
     ['home-designer', '3D illustration of a furnished living room'],
     ['little-city', '3D illustration of a small city with a scooter rider'],
-    ['level-uae', '3D illustration of a modern villa with a pool'],
   ]) {
     assert.equal(await page.getByAltText(alt, { exact: true }).getAttribute('src'), '/previews/thumb-' + name + '.webp');
   }
@@ -42,11 +57,14 @@ async function checkLayout(page, width) {
   const ratio = await page.locator('.editorial-project-media').evaluate(element =>
     element.clientWidth / element.clientHeight);
   assert(Math.abs(ratio - (width <= 800 ? 1.15 : 2.05)) < 0.025);
+  await page.goto('/projects/little-city');
+  assert.equal(await page.getByAltText('Little City scene').getAttribute('src'), '/previews/little-city.webp');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
 }
 
 try {
   const noScript = await browser.newPage({ baseURL, javaScriptEnabled: false });
-  for (const width of [1280, 390]) await checkLayout(noScript, width);
+  for (const width of [375, 768, 1024, 1440]) await checkLayout(noScript, width);
   await noScript.getByRole('navigation').getByRole('link', { name: 'Contact' }).click();
   await noScript.getByRole('link', { name: /alnanraed@gmail.com/ }).waitFor();
   assert.equal(await noScript.locator('canvas').count(), 0);
@@ -141,8 +159,8 @@ try {
   await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await mobile.waitForFunction(start => scrollY > start + 30, beforeScroll);
   const gallery = mobile.getByRole('region', { name: 'Level UAE website preview' });
-  await gallery.getByText('Cover 1/4', { exact: true }).waitFor();
-  for (const label of ['Homepage 2/4', 'BIM Solutions 3/4', 'Projects 4/4', 'Cover 1/4']) {
+  await gallery.getByText('Homepage 1/3', { exact: true }).waitFor();
+  for (const label of ['BIM Solutions 2/3', 'Projects 3/3', 'Homepage 1/3']) {
     await gallery.getByRole('button', { name: 'Next Level UAE screenshot' }).tap();
     await gallery.getByText(label, { exact: true }).waitFor();
   }

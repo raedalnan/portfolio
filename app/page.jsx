@@ -2,7 +2,16 @@ import { PortfolioShell, PortfolioContact } from '../src/PortfolioShell';
 import { HeroMedia, ProjectMedia, PreviewProvider } from '../src/PortfolioMedia';
 import LevelUaePreview from '../src/LevelUaePreview';
 import ArrowIcon from '../src/ArrowIcon';
-import { featuredProjects, levelUae, projectThumbnails } from '../src/portfolio-projects';
+import { projectCards, levelUae, projectThumbnails } from '../src/portfolio-projects';
+
+const skills = [
+  ['Frontend', 'React, Next.js, TypeScript, Tailwind CSS, Astro, Vite'],
+  ['Interactive 3D', 'Three.js, React Three Fiber, Drei, Rapier'],
+  ['Backend', 'Node.js, Express, REST APIs, PostgreSQL, Prisma'],
+  ['Deployment', 'Docker, Linux, GitHub Actions, Vercel, DNS and TLS'],
+  ['Testing', 'Vitest, Playwright'],
+  ['AI-assisted development', 'Codex, Claude Code, OpenCode, with every change reviewed and tested'],
+];
 
 export default function Portfolio() {
   return <PortfolioShell>
@@ -10,10 +19,10 @@ export default function Portfolio() {
       <main className="editorial-width">
         <section className="editorial-hero" id="gateway">
           <div className="editorial-hero-copy">
-            <p className="eyebrow hero-status">UAE · Available for opportunities</p>
+            <p className="eyebrow hero-status">UAE · Available for freelance work</p>
             <h1>I'm Raed</h1>
-            <h2>Frontend Developer <span>·</span> Interactive Web &amp; 3D</h2>
-            <p>I build thoughtful, responsive web interfaces and add 3D where it makes the experience clearer, richer, or more memorable.</p>
+            <h2>Freelance Web Developer <span>·</span> Full‑Stack &amp; 3D</h2>
+            <p>I build web apps from the first idea to the live site, and add 3D where it makes the experience clearer or more memorable.</p>
             <div className="editorial-actions"><a className="editorial-primary" href="#work">View Projects <ArrowIcon /></a><a className="editorial-link" href="#contact">Contact <ArrowIcon direction="external" /></a></div>
           </div>
           <HeroMedia />
@@ -21,18 +30,22 @@ export default function Portfolio() {
         <section id="work" className="editorial-section">
           <div id="projects" className="section-intro">
             <div><p className="eyebrow">01</p><h2>Selected Work</h2></div>
-            <p>A selection of interfaces and interactive systems, built with care for both the code and the person using it.</p>
+            <p>Live web products, interactive 3D experiences and a client prototype.</p>
           </div>
           <div className="editorial-projects">
-            {featuredProjects.map((project, index) => <article key={project.slug} className={index === 0 ? 'editorial-featured' : undefined}>
-              <ProjectMedia slug={project.slug} title={project.title} thumbnail={projectThumbnails[project.slug]} />
+            {projectCards.map((project, index) => <article key={project.slug} className={index === 0 ? 'editorial-featured' : undefined}>
+              {project.interactive
+                ? <ProjectMedia slug={project.slug} title={project.title} thumbnail={projectThumbnails[project.slug]} />
+                : <div className="editorial-project-media"><img {...projectThumbnails[project.slug]} /></div>}
               <div className="editorial-project-copy">
                 <div><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p></div>
                 <div className="editorial-project-footer">
                   <ul className="editorial-tags" aria-label="Technologies">{project.tools.map(item => <li key={item}>{item}</li>)}</ul>
                   <a className="editorial-link" href={project.demo}>View Project <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a>
                 </div>
-                <div><a className="editorial-link" href={'/projects/' + project.slug}>Project details<span className="sr-only">, {project.title}</span></a></div>
+                {project.interactive
+                  ? <div><a className="editorial-link" href={'/projects/' + project.slug}>Project details<span className="sr-only">, {project.title}</span></a></div>
+                  : project.source && <div><a className="editorial-link" href={project.source}>Source code <ArrowIcon direction="external" /><span className="sr-only">, {project.title}</span></a></div>}
               </div>
             </article>)}
             <article className="editorial-web-project">
@@ -44,14 +57,22 @@ export default function Portfolio() {
             </article>
           </div>
         </section>
+        <section id="skills" className="editorial-section">
+          <div className="section-intro">
+            <div><p className="eyebrow">02</p><h2>Skills</h2></div>
+            <p>The tools I use to design, build, test and deploy.</p>
+          </div>
+          <dl className="editorial-skills">
+            {skills.map(([group, tools]) => <div key={group}><dt>{group}</dt><dd>{tools}</dd></div>)}
+          </dl>
+        </section>
         <section id="about" className="editorial-section">
-          <div className="section-intro"><div><p className="eyebrow">02</p><h2>About</h2></div></div>
+          <div className="section-intro"><div><p className="eyebrow">03</p><h2>About</h2></div></div>
           <div className="editorial-about">
             <h3>Engineering foundations.<br />A feel for interaction.</h3>
             <div>
-              <p>I’m a frontend developer based in the UAE with a background in Informatics Engineering. I’m interested in where reliable software, clear design, and interactive experiences meet.</p>
-              <p>I enjoy working with 3D on the web and I’m open to frontend roles across product, platform, and creative technology teams.</p>
-              <ul className="editorial-tags"><li>React &amp; TypeScript</li><li>Responsive interfaces</li><li>WebGL &amp; Three.js</li><li>Interaction design</li></ul>
+              <p>I’m a freelance web developer based in the UAE with a background in Informatics Engineering. I’m interested in where reliable software, clear design, and interactive experiences meet.</p>
+              <p>I take on full-stack web apps, frontend builds and interactive 3D, and I work with clients in Arabic and English.</p>
             </div>
           </div>
         </section>

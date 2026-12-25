@@ -22,10 +22,6 @@ export const projectThumbnails = {
     src: '/previews/thumb-little-city.webp', width: 1296, height: 960,
     alt: '3D illustration of a small city with a scooter rider',
   },
-  'level-uae': {
-    src: '/previews/thumb-level-uae.webp', width: 1296, height: 960,
-    alt: '3D illustration of a modern villa with a pool',
-  },
 };
 
 export const featuredProjects = [
@@ -64,6 +60,29 @@ export const featuredProjects = [
     demo: 'https://little-city.raed-alnen.com/',
     source: 'https://github.com/raedalnan/littleCity',
   },
+];
+
+export const projectCards = [
+  {
+    slug: 'qr-paper',
+    interactive: false,
+    title: 'QR Paper',
+    category: 'Full-stack web app',
+    description: 'Free QR codes made in the browser, plus dynamic codes that can point to a new address after they are printed.',
+    tools: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
+    demo: 'https://smart-qr.raed-alnen.com',
+    source: 'https://github.com/RaedAlan/qr.raedgenerator',
+  },
+  {
+    slug: 'passport-photo',
+    interactive: false,
+    title: 'Passport & Visa Photo Maker',
+    category: 'In-browser photo tool',
+    description: 'Crops a photo to official passport and visa sizes and checks it, without uploading it anywhere.',
+    tools: ['Astro', 'React', 'TypeScript', 'MediaPipe'],
+    demo: 'https://passport-photo.raed-alnen.com',
+  },
+  ...featuredProjects.map(project => ({ ...project, interactive: true })),
 ];
 
 export const levelUae = {

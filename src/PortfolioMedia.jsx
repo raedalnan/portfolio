@@ -27,7 +27,8 @@ export function HeroMedia() {
     const node = viewport.current;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = navigator.connection;
+    /** @typedef {EventTarget & { saveData?: boolean, effectiveType?: string }} NetworkConnection */
+    const { connection } = /** @type {Navigator & { connection?: NetworkConnection }} */ (navigator);
     const update = () => setAllowed(!preference.matches && !connection?.saveData &&
       !['slow-2g', '2g', '3g'].includes(connection?.effectiveType));
     update();
