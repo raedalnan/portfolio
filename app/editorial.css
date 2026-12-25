@@ -12,13 +12,13 @@ html { scroll-behavior: smooth; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }
 .editorial {
-  --sage: #a5a79b;
-  --surface: #e8d2b5;
-  --panel: #f0dfc8;
-  --foreground: #29231f;
-  --muted: #534b42;
-  --accent: #590907;
-  --line: #a2907a;
+  --sage: #e4e2da;
+  --surface: #f4f2ed;
+  --panel: #fffefb;
+  --foreground: #1d1b19;
+  --muted: #5c5751;
+  --accent: #7a1512;
+  --line: #d6d0c6;
   --radius-panel: clamp(20px, 3vw, 36px);
   --radius-control: 999px;
   --radius-inset: 12px;
@@ -60,7 +60,7 @@ a { color: inherit; text-decoration: none; }
 .editorial-hero .hero-status { color: var(--muted); }
 .hero-status::before {
   content: ''; display: inline-block; margin-right: 10px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 0 4px #59090725;
+  background: var(--accent); box-shadow: 0 0 0 4px #7a151225;
 }
 .editorial-hero h1 {
   width: max-content; color: var(--accent);

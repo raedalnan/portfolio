@@ -1,9 +1,9 @@
 // Portfolio palette in normalized RGB, with a dark neutral for contrast.
 export const PALETTE = {
-  cream: [232 / 255, 210 / 255, 181 / 255],
-  sage: [165 / 255, 167 / 255, 155 / 255],
-  burgundy: [89 / 255, 9 / 255, 7 / 255],
-  graphite: [0.24, 0.20, 0.18],
+  cream: [223 / 255, 194 / 255, 154 / 255],
+  sage: [169 / 255, 166 / 255, 154 / 255],
+  burgundy: [122 / 255, 21 / 255, 18 / 255],
+  graphite: [43 / 255, 39 / 255, 36 / 255],
 };
 
 export const CFG = {
